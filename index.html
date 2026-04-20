@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trắc nghiệm Tiếng Anh 7 - Unit 11</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;width:100%;font-family:'Nunito',sans-serif}
+body{background:#0f172a;color:#e2e8f0;overflow-x:hidden}
+.app{width:100%;min-height:100%;background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f172a 100%);overflow:auto;height:100%}
+
+.screen{display:none;width:100%;max-width:800px;margin:0 auto;padding:20px}
+.screen.active{display:block}
+
+.logo{text-align:center;padding:30px 0 10px}
+.logo-icon{font-size:56px;display:block;margin-bottom:8px}
+.logo h1{font-size:28px;font-weight:900;background:linear-gradient(135deg,#38bdf8,#818cf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.5px}
+.logo .unit{font-size:15px;color:#94a3b8;font-weight:600;margin-top:4px}
+
+.card{background:rgba(30,41,59,0.8);border:1px solid rgba(99,102,241,0.2);border-radius:16px;padding:28px;margin-bottom:20px;backdrop-filter:blur(10px)}
+
+label{display:block;font-weight:700;margin-bottom:6px;color:#a5b4fc;font-size:14px}
+input[type=text]{width:100%;padding:12px 16px;border-radius:10px;border:2px solid rgba(99,102,241,0.3);background:rgba(15,23,42,0.6);color:#e2e8f0;font-size:16px;font-family:'Nunito',sans-serif;transition:border-color .2s}
+input[type=text]:focus{outline:none;border-color:#818cf8}
+input[type=text]::placeholder{color:#475569}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;border-radius:12px;border:none;font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;width:100%}
+.btn-primary{background:linear-gradient(135deg,#6366f1,#818cf8);color:#fff;box-shadow:0 4px 20px rgba(99,102,241,0.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(99,102,241,0.5)}
+.btn-danger{background:linear-gradient(135deg,#ef4444,#f87171);color:#fff;box-shadow:0 4px 20px rgba(239,68,68,0.3)}
+.btn-danger:hover{transform:translateY(-2px)}
+.btn-secondary{background:rgba(51,65,85,0.8);color:#e2e8f0;border:1px solid rgba(99,102,241,0.3)}
+.btn-secondary:hover{background:rgba(71,85,105,0.8)}
+.btn-sm{padding:10px 20px;font-size:14px;width:auto}
+
+.progress-bar{background:rgba(15,23,42,0.6);border-radius:20px;height:10px;margin-bottom:16px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#6366f1,#c084fc);border-radius:20px;transition:width .3s}
+
+.q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.q-num{font-size:13px;font-weight:700;color:#818cf8;background:rgba(99,102,241,0.15);padding:4px 12px;border-radius:20px}
+.q-counter{font-size:13px;color:#64748b;font-weight:600}
+
+.q-text{font-size:18px;font-weight:800;margin-bottom:18px;color:#f1f5f9;line-height:1.4}
+.q-text .en-word{color:#c084fc}
+
+.options{display:grid;gap:10px}
+.opt{padding:14px 18px;border-radius:12px;border:2px solid rgba(99,102,241,0.2);background:rgba(15,23,42,0.4);cursor:pointer;transition:all .15s;font-size:15px;font-weight:600;display:flex;align-items:center;gap:12px;text-align:left;width:100%;font-family:'Nunito',sans-serif;color:#cbd5e1}
+.opt:hover{border-color:#818cf8;background:rgba(99,102,241,0.1)}
+.opt.selected{border-color:#818cf8;background:rgba(99,102,241,0.2);color:#fff}
+.opt-letter{min-width:28px;height:28px;border-radius:8px;background:rgba(99,102,241,0.2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#a5b4fc}
+.opt.selected .opt-letter{background:#6366f1;color:#fff}
+
+.nav-btns{display:flex;gap:10px;margin-top:20px}
+.nav-btns .btn{flex:1}
+
+.result-header{text-align:center;padding:20px 0}
+.score-circle{width:120px;height:120px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 16px;font-weight:900;font-size:36px;border:4px solid}
+.score-circle.good{border-color:#22c55e;color:#22c55e;background:rgba(34,197,94,0.1)}
+.score-circle.ok{border-color:#eab308;color:#eab308;background:rgba(234,179,8,0.1)}
+.score-circle.bad{border-color:#ef4444;color:#ef4444;background:rgba(239,68,68,0.1)}
+.score-circle small{font-size:14px;font-weight:600;opacity:0.7}
+
+.score-detail{font-size:15px;color:#94a3b8;margin-bottom:6px;font-weight:600}
+.student-info-result{font-size:14px;color:#64748b;margin-bottom:20px}
+
+.review-item{padding:14px;border-radius:12px;margin-bottom:8px;border-left:4px solid}
+.review-item.correct{border-color:#22c55e;background:rgba(34,197,94,0.08)}
+.review-item.wrong{border-color:#ef4444;background:rgba(239,68,68,0.08)}
+.review-q{font-weight:700;font-size:14px;margin-bottom:4px;color:#e2e8f0}
+.review-a{font-size:13px;color:#94a3b8}
+.review-a span{font-weight:700}
+.review-a .green{color:#22c55e}
+.review-a .red{color:#ef4444}
+
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid rgba(99,102,241,0.2)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:rgba(99,102,241,0.15);color:#a5b4fc;padding:10px 12px;text-align:left;font-weight:700;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid rgba(99,102,241,0.1);color:#cbd5e1}
+tr:hover td{background:rgba(99,102,241,0.05)}
+
+.tab-btns{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab-btn{padding:8px 16px;border-radius:10px;border:1px solid rgba(99,102,241,0.3);background:transparent;color:#94a3b8;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
+.tab-btn.active{background:rgba(99,102,241,0.2);color:#a5b4fc;border-color:#818cf8}
+
+.empty-state{text-align:center;padding:40px 20px;color:#475569}
+.empty-state .icon{font-size:40px;margin-bottom:10px;display:block}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:10px;font-size:14px;font-weight:700;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;font-family:'Nunito',sans-serif}
+.toast.show{opacity:1}
+.toast.success{background:#22c55e;color:#fff}
+.toast.error{background:#ef4444;color:#fff}
+
+.confirm-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+.confirm-box{background:#1e293b;border:1px solid rgba(99,102,241,0.3);border-radius:16px;padding:28px;max-width:360px;width:100%;text-align:center}
+.confirm-box p{margin-bottom:20px;font-size:16px;font-weight:600}
+.confirm-btns{display:flex;gap:10px}
+.confirm-btns .btn{flex:1}
+
+.error-msg{color:#f87171;font-size:13px;font-weight:600;margin-top:4px;display:none}
+
+@media(max-width:600px){
+  .logo h1{font-size:22px}
+  .logo-icon{font-size:44px}
+  .q-text{font-size:16px}
+  .card{padding:20px}
+  .score-circle{width:100px;height:100px;font-size:30px}
+}
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app" id="app">
+   <!-- LOGIN SCREEN -->
+   <div class="screen active" id="loginScreen">
+    <div class="logo">
+     <span class="logo-icon">🚀</span>
+     <h1 id="titleEl">Trắc Nghiệm Tiếng Anh 7</h1>
+     <div class="unit" id="unitEl">
+      UNIT 11 — Vocabulary
+     </div>
+    </div>
+    <div class="card">
+     <div style="margin-bottom:16px">
+      <label for="nameInput">Họ và tên</label> <input type="text" id="nameInput" placeholder="Nhập họ tên...">
+      <div class="error-msg" id="nameError">
+       Vui lòng nhập họ tên
+      </div>
+     </div>
+     <div style="margin-bottom:20px">
+      <label for="classInput">Lớp</label> <input type="text" id="classInput" placeholder="VD: 7A1">
+      <div class="error-msg" id="classError">
+       Vui lòng nhập lớp
+      </div>
+     </div><button class="btn btn-primary" onclick="startQuiz()">🎯 Bắt đầu làm bài</button>
+    </div>
+    <div style="text-align:center;margin-top:8px">
+     <button class="btn btn-secondary btn-sm" onclick="showScreen('historyScreen');renderHistory()" style="width:auto;margin:0 auto">📊 Xem bảng tổng hợp</button>
+    </div>
+   </div><!-- QUIZ SCREEN -->
+   <div class="screen" id="quizScreen">
+    <div class="q-header">
+     <span class="q-num" id="qNum">Câu 1/60</span> <span class="q-counter" id="qAnswered">Đã trả lời: 0/60</span>
+    </div>
+    <div class="progress-bar">
+     <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div class="card">
+     <div class="q-text" id="qText"></div>
+     <div class="options" id="optionsEl"></div>
+    </div>
+    <div class="nav-btns">
+     <button class="btn btn-secondary" id="prevBtn" onclick="navQ(-1)">← Trước</button> <button class="btn btn-secondary" id="nextBtn" onclick="navQ(1)">Tiếp →</button>
+    </div>
+    <div style="margin-top:12px">
+     <button class="btn btn-primary" onclick="confirmSubmit()">✅ Nộp bài</button>
+    </div>
+   </div><!-- RESULT SCREEN -->
+   <div class="screen" id="resultScreen">
+    <div class="result-header">
+     <div class="score-circle" id="scoreCircle"><span id="scoreNum"></span><small>điểm</small>
+     </div>
+     <div class="score-detail" id="correctCount"></div>
+     <div class="student-info-result" id="studentInfoResult"></div>
+    </div>
+    <div class="tab-btns">
+     <button class="tab-btn active" onclick="showTab('all',this)">Tất cả</button> <button class="tab-btn" onclick="showTab('wrong',this)">Sai</button> <button class="tab-btn" onclick="showTab('correct',this)">Đúng</button>
+    </div>
+    <div id="reviewList"></div>
+    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+     <button class="btn btn-primary" onclick="retakeQuiz()" style="flex:1;min-width:200px">🔄 Làm lại</button> <button class="btn btn-secondary" onclick="showScreen('historyScreen');renderHistory()" style="flex:1;min-width:200px">📊 Bảng tổng hợp</button>
+    </div>
+   </div><!-- HISTORY SCREEN -->
+   <div class="screen" id="historyScreen">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+     <h2 style="font-size:20px;font-weight:800;color:#a5b4fc">📊 Bảng tổng hợp</h2>
+     <div style="display:flex;gap:8px">
+      <button class="btn btn-secondary btn-sm" onclick="showScreen('loginScreen')">← Quay lại</button> <button class="btn btn-danger btn-sm" id="clearBtn" onclick="confirmClear()">🗑 Xóa</button>
+     </div>
+    </div>
+    <div id="historyContent"></div>
+   </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="confirm-overlay" id="confirmOverlay" style="display:none"></div>
+  <script>
+const QUESTIONS = [
+  {sentence: "I _____ go to the cinema tomorrow.", options: ["will", "am going", "go", "went"], correct: 0},
+  {sentence: "She _____ finish her homework by 5 PM.", options: ["will", "is going to", "will finish", "finish"], correct: 2},
+  {sentence: "They _____ not come to the party next week.", options: ["will", "won't", "don't", "aren't"], correct: 1},
+  {sentence: "What _____ you do this weekend?", options: ["will", "are", "do", "have"], correct: 0},
+  {sentence: "My brother _____ get married next month.", options: ["will", "is going to", "will gets", "gets"], correct: 1},
+  {sentence: "The weather _____ be sunny tomorrow.", options: ["will", "is going to", "will be", "is"], correct: 2},
+  {sentence: "We _____ meet at the library at 3 o'clock.", options: ["will", "won't", "will meet", "are meeting"], correct: 2},
+  {sentence: "He _____ buy a new car next year.", options: ["will", "is going to", "buys", "bought"], correct: 1},
+  {sentence: "I think it _____ rain this afternoon.", options: ["will", "won't", "is raining", "doesn't"], correct: 0},
+  {sentence: "They _____ visit their grandparents on Sunday.", options: ["will", "are going to", "visit", "visited"], correct: 1},
+  {sentence: "She _____ become a doctor in the future.", options: ["will", "is going to be", "will be", "becomes"], correct: 2},
+  {sentence: "When _____ you return home?", options: ["will", "do", "are", "have"], correct: 0},
+  {sentence: "We _____ not forget this moment.", options: ["will", "won't", "don't", "aren't"], correct: 1},
+  {sentence: "The concert _____ start at 8 PM.", options: ["will", "is going to", "will start", "starts"], correct: 2},
+  {sentence: "I _____ call you later.", options: ["will", "am calling", "calls", "called"], correct: 0},
+  {sentence: "You _____ pass the exam if you study hard.", options: ["will", "are going to", "won't", "don't"], correct: 0},
+  {sentence: "They _____ build a new school in our town.", options: ["will", "is going to", "will build", "build"], correct: 2},
+  {sentence: "He _____ not attend the meeting tomorrow.", options: ["will", "won't", "doesn't", "isn't"], correct: 1},
+  {sentence: "What time _____ the bus arrive?", options: ["will", "does", "is", "do"], correct: 0},
+  {sentence: "I _____ help you with your project.", options: ["will", "am going to", "will help", "help"], correct: 2},
+  {sentence: "She _____ play the piano at the concert.", options: ["will", "is going to", "plays", "played"], correct: 1},
+  {sentence: "We _____ travel to Europe next summer.", options: ["will", "are going to", "travel", "travels"], correct: 1},
+  {sentence: "He _____ get a promotion soon.", options: ["will", "won't", "will get", "gets"], correct: 2},
+  {sentence: "They _____ not forget to bring their books.", options: ["will", "won't", "don't", "aren't"], correct: 1},
+  {sentence: "I _____ see you at the party.", options: ["will", "am going to", "see", "saw"], correct: 0},
+  {sentence: "The sun _____ rise at 6 AM tomorrow.", options: ["will", "is going to", "will rise", "rises"], correct: 2},
+  {sentence: "You _____ enjoy this movie.", options: ["will", "are going to", "enjoy", "enjoyed"], correct: 0},
+  {sentence: "We _____ celebrate your birthday next weekend.", options: ["will", "are going to", "will celebrate", "celebrate"], correct: 2},
+  {sentence: "She _____ graduate next year.", options: ["will", "is going to", "graduates", "graduated"], correct: 1},
+  {sentence: "I _____ not be late for the meeting.", options: ["will", "won't", "don't", "am not"], correct: 1},
+  {sentence: "What _____ you have for lunch tomorrow?", options: ["will", "are you going to", "do", "have"], correct: 0},
+  {sentence: "He _____ move to a new apartment.", options: ["will", "is going to", "moves", "moved"], correct: 1},
+  {sentence: "They _____ play football after school.", options: ["will", "are going to", "play", "played"], correct: 1},
+  {sentence: "I _____ not understand this lesson.", options: ["will", "won't", "don't", "'m not"], correct: 1},
+  {sentence: "The game _____ begin at 7 PM.", options: ["will", "is going to", "will begin", "begins"], correct: 2},
+  {sentence: "You _____ need an umbrella today.", options: ["will", "won't", "don't", "aren't"], correct: 0},
+  {sentence: "She _____ take care of the children.", options: ["will", "is going to", "takes", "took"], correct: 1},
+  {sentence: "We _____ solve this problem together.", options: ["will", "are going to", "will solve", "solve"], correct: 2},
+  {sentence: "He _____ not speak English fluently.", options: ["will", "won't", "doesn't", "isn't"], correct: 1},
+  {sentence: "When _____ the party start?", options: ["will", "does", "is", "do"], correct: 0},
+  {sentence: "I _____ write a letter to my friend.", options: ["will", "am going to", "write", "wrote"], correct: 0},
+  {sentence: "They _____ open the store at 9 AM.", options: ["will", "are going to", "will open", "open"], correct: 2},
+  {sentence: "You _____ like this new restaurant.", options: ["will", "are going to", "like", "liked"], correct: 0},
+  {sentence: "She _____ not come to school tomorrow.", options: ["will", "won't", "doesn't", "isn't"], correct: 1},
+  {sentence: "We _____ visit the museum on Saturday.", options: ["will", "are going to", "visit", "visited"], correct: 1},
+  {sentence: "I _____ be ready in 5 minutes.", options: ["will", "am going to", "will be", "am"], correct: 2},
+  {sentence: "He _____ win the competition.", options: ["will", "won't", "will win", "wins"], correct: 2},
+  {sentence: "They _____ not disappoint you.", options: ["will", "won't", "don't", "aren't"], correct: 1},
+  {sentence: "What _____ happen next?", options: ["will", "does", "is", "do"], correct: 0},
+  {sentence: "I _____ remember this day forever.", options: ["will", "am going to", "will remember", "remember"], correct: 2}
+];
+
+let questions=[], answers=[], currentQ=0, studentName='', studentClass='';
+let reviewFilter='all';
+
+const defaultConfig = {
+  quiz_title: 'Trắc Nghiệm Tiếng Anh 7',
+  unit_label: 'UNIT 11 — Grammar: Simple Future Tense',
+  background_color: '#0f172a',
+  surface_color: '#1e293b',
+  text_color: '#e2e8f0',
+  primary_color: '#6366f1',
+  accent_color: '#c084fc',
+  font_family: 'Nunito',
+  font_size: 16
+};
+
+function applyConfig(cfg) {
+  const t = cfg.quiz_title || defaultConfig.quiz_title;
+  const u = cfg.unit_label || defaultConfig.unit_label;
+  const el1 = document.getElementById('titleEl');
+  const el2 = document.getElementById('unitEl');
+  if(el1) el1.textContent = t;
+  if(el2) el2.textContent = u;
+
+  const font = cfg.font_family || defaultConfig.font_family;
+  document.body.style.fontFamily = `${font}, sans-serif`;
+
+  const bg = cfg.background_color || defaultConfig.background_color;
+  const surface = cfg.surface_color || defaultConfig.surface_color;
+  const text = cfg.text_color || defaultConfig.text_color;
+  const primary = cfg.primary_color || defaultConfig.primary_color;
+  const accent = cfg.accent_color || defaultConfig.accent_color;
+  const baseSize = cfg.font_size || defaultConfig.font_size;
+
+  document.querySelector('.app').style.background = `linear-gradient(135deg,${bg} 0%,${surface} 50%,${bg} 100%)`;
+  document.body.style.color = text;
+  document.body.style.fontSize = baseSize + 'px';
+}
+
+if(window.elementSdk){
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async(cfg)=>applyConfig(cfg),
+    mapToCapabilities:(cfg)=>({
+      recolorables:[
+        {get:()=>cfg.background_color||defaultConfig.background_color,set:v=>{cfg.background_color=v;window.elementSdk.setConfig({background_color:v})}},
+        {get:()=>cfg.surface_color||defaultConfig.surface_color,set:v=>{cfg.surface_color=v;window.elementSdk.setConfig({surface_color:v})}},
+        {get:()=>cfg.text_color||defaultConfig.text_color,set:v=>{cfg.text_color=v;window.elementSdk.setConfig({text_color:v})}},
+        {get:()=>cfg.primary_color||defaultConfig.primary_color,set:v=>{cfg.primary_color=v;window.elementSdk.setConfig({primary_color:v})}},
+        {get:()=>cfg.accent_color||defaultConfig.accent_color,set:v=>{cfg.accent_color=v;window.elementSdk.setConfig({accent_color:v})}}
+      ],
+      borderables:[],
+      fontEditable:{get:()=>cfg.font_family||defaultConfig.font_family,set:v=>{cfg.font_family=v;window.elementSdk.setConfig({font_family:v})}},
+      fontSizeable:{get:()=>cfg.font_size||defaultConfig.font_size,set:v=>{cfg.font_size=v;window.elementSdk.setConfig({font_size:v})}}
+    }),
+    mapToEditPanelValues:(cfg)=>new Map([
+      ["quiz_title",cfg.quiz_title||defaultConfig.quiz_title],
+      ["unit_label",cfg.unit_label||defaultConfig.unit_label]
+    ])
+  });
+}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function generateQuestions(){
+  questions = JSON.parse(JSON.stringify(QUESTIONS));
+  answers = new Array(50).fill(-1);
+  currentQ = 0;
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function startQuiz(){
+  const name = document.getElementById('nameInput').value.trim();
+  const cls = document.getElementById('classInput').value.trim();
+  let valid = true;
+  document.getElementById('nameError').style.display = name?'none':'block';
+  document.getElementById('classError').style.display = cls?'none':'block';
+  if(!name||!cls) return;
+  studentName=name; studentClass=cls;
+  generateQuestions();
+  showScreen('quizScreen');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = questions[currentQ];
+  document.getElementById('qNum').textContent = `Câu ${currentQ+1}/50`;
+  const answered = answers.filter(a=>a>=0).length;
+  document.getElementById('qAnswered').textContent = `Đã trả lời: ${answered}/50`;
+  document.getElementById('progressFill').style.width = ((currentQ+1)/50*100)+'%';
+  document.getElementById('qText').textContent = q.sentence;
+  const letters = ['A','B','C','D'];
+  let html = '';
+  q.options.forEach((o,i)=>{
+    const sel = answers[currentQ]===i?'selected':'';
+    html+=`<button class="opt ${sel}" onclick="selectOpt(${i})"><span class="opt-letter">${letters[i]}</span><span>${o}</span></button>`;
+  });
+  document.getElementById('optionsEl').innerHTML = html;
+  document.getElementById('prevBtn').style.opacity = currentQ===0?'0.4':'1';
+  document.getElementById('nextBtn').style.opacity = currentQ===49?'0.4':'1';
+}
+
+function selectOpt(i){
+  answers[currentQ]=i;
+  renderQuestion();
+}
+
+function navQ(dir){
+  const next = currentQ+dir;
+  if(next<0||next>59) return;
+  currentQ=next;
+  renderQuestion();
+}
+
+function confirmSubmit(){
+  const unanswered = answers.filter(a=>a<0).length;
+  const msg = unanswered>0
+    ? `Bạn còn <strong>${unanswered} câu</strong> chưa trả lời. Vẫn nộp bài?`
+    : 'Bạn có chắc muốn nộp bài?';
+  showConfirm(msg, submitQuiz);
+}
+
+function submitQuiz(){
+  let correct=0;
+  questions.forEach((q,i)=>{if(answers[i]===q.correct) correct++});
+  const score = Math.round(correct/50*100)/10;
+  const now = new Date().toLocaleString('vi-VN');
+
+  // Save
+  const history = JSON.parse(localStorage.getItem('eng7_history')||'[]');
+  history.push({name:studentName,cls:studentClass,correct,total:50,score,time:now});
+  localStorage.setItem('eng7_history',JSON.stringify(history));
+
+  // Show result
+  const circle = document.getElementById('scoreCircle');
+  circle.className = 'score-circle '+(score>=8?'good':score>=5?'ok':'bad');
+  document.getElementById('scoreNum').textContent = score;
+  document.getElementById('correctCount').textContent = `${correct}/50 câu đúng`;
+  document.getElementById('studentInfoResult').textContent = `${studentName} — Lớp ${studentClass}`;
+
+  renderReview('all');
+  showScreen('resultScreen');
+}
+
+function renderReview(filter){
+  reviewFilter=filter;
+  const list = document.getElementById('reviewList');
+  let html='';
+  const letters=['A','B','C','D'];
+  questions.forEach((q,i)=>{
+    const isCorrect = answers[i]===q.correct;
+    if(filter==='correct'&&!isCorrect) return;
+    if(filter==='wrong'&&isCorrect) return;
+    const cls = isCorrect?'correct':'wrong';
+    const yourAns = answers[i]>=0?`${letters[answers[i]]}. ${q.options[answers[i]]}`:'Chưa trả lời';
+    html+=`<div class="review-item ${cls}">
+      <div class="review-q">Câu ${i+1}: ${q.sentence}</div>
+      <div class="review-a">Đáp án đúng: <span class="green">${letters[q.correct]}. ${q.options[q.correct]}</span></div>
+      ${!isCorrect?`<div class="review-a">Bạn chọn: <span class="red">${yourAns}</span></div>`:''}
+    </div>`;
+  });
+  if(!html) html='<div class="empty-state"><span class="icon">🎉</span>Không có câu nào!</div>';
+  list.innerHTML=html;
+}
+
+function showTab(filter,el){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderReview(filter);
+}
+
+function retakeQuiz(){
+  showScreen('loginScreen');
+}
+
+function renderHistory(){
+  const history = JSON.parse(localStorage.getItem('eng7_history')||'[]');
+  const container = document.getElementById('historyContent');
+  if(!history.length){
+    container.innerHTML='<div class="empty-state"><span class="icon">📭</span>Chưa có kết quả nào</div>';
+    return;
+  }
+  let html='<div class="table-wrap"><table><thead><tr><th>STT</th><th>Họ tên</th><th>Lớp</th><th>Đúng</th><th>Điểm</th><th>Thời gian</th></tr></thead><tbody>';
+  history.forEach((h,i)=>{
+    html+=`<tr><td>${i+1}</td><td>${h.name}</td><td>${h.cls}</td><td>${h.correct}/60</td><td>${h.score}</td><td>${h.time}</td></tr>`;
+  });
+  html+='</tbody></table></div>';
+  container.innerHTML=html;
+}
+
+function confirmClear(){
+  showConfirm('Xóa toàn bộ bảng tổng hợp?', ()=>{
+    localStorage.removeItem('eng7_history');
+    renderHistory();
+    showToast('Đã xóa bảng tổng hợp','success');
+  });
+}
+
+function showConfirm(msg, onYes){
+  const overlay = document.getElementById('confirmOverlay');
+  overlay.style.display='flex';
+  overlay.innerHTML=`<div class="confirm-box"><p>${msg}</p><div class="confirm-btns"><button class="btn btn-secondary btn-sm" onclick="document.getElementById('confirmOverlay').style.display='none'">Hủy</button><button class="btn btn-primary btn-sm" id="confirmYes">Đồng ý</button></div></div>`;
+  document.getElementById('confirmYes').onclick=()=>{overlay.style.display='none';onYes()};
+}
+
+function showToast(msg,type){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast '+type+' show';
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+document.addEventListener('keydown',e=>{
+  const quiz=document.getElementById('quizScreen');
+  if(!quiz.classList.contains('active')) return;
+  if(e.key==='ArrowLeft') navQ(-1);
+  if(e.key==='ArrowRight') navQ(1);
+  if(['1','2','3','4'].includes(e.key)) selectOpt(parseInt(e.key)-1);
+});
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ef28888f2b7ddc8',t:'MTc3NjY3MTE2Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
